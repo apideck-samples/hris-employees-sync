@@ -1,0 +1,29 @@
+src/components/Layout.tsx
+  5afddd305a294a78 29
+src/pages/index.tsx
+  5afddd305a294a78 64
+.gitignore
+  5afddd305a294a78 10
+src/pages/_app.tsx
+  5afddd305a294a78 2,9-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "8a8a648c51178c96a8680b34c3706e80ad72979b",
+  "prompts": {
+    "5afddd305a294a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e789ba66-ef48-430c-bf40-c590477abf82",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "GJ",
+      "messages": [],
+      "total_additions": 299,
+      "total_deletions": 104,
+      "accepted_lines": 694,
+      "overriden_lines": 0
+    }
+  }
+}
