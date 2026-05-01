@@ -6,7 +6,7 @@
 
 An open-source sample showing how to **sync, onboard, and listen to HRIS employee events** through [Apideck's unified HRIS API](https://www.apideck.com/hris-api).
 
-Works with any HRIS connector Apideck supports (BambooHR, HiBob, Workday, Personio, Sage HR, Gusto, …) — and ships with **mock connectors that work without any credentials**, so you can explore every flow before plugging in your own keys.
+Works with any HRIS connector Apideck supports (BambooHR, HiBob, Workday, Personio, Sage HR, Gusto, …) — and ships with **mock connectors that work without any credentials**, so you can explore every flow before plugging in your own keys. Mock data is themed around a fictional **Hutchinsons** workforce so the demo looks like a real customer pulling employees from one HRIS into another.
 
 > Companion to the Apideck [Onboard & Offboard guide](https://developers.apideck.com/guides/onboard-and-offboard-employees-hris-api) and the [Employee Onboarding MCP server](https://www.apideck.com/mcp-server/employee-onboarding).
 

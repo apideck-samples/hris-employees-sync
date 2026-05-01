@@ -122,7 +122,7 @@ export const buildMockEmployees = (
     const birthYear = 1970 + Math.floor(rand() * 35)
     const status = EMPLOYMENT_STATUSES[Math.floor(rand() * EMPLOYMENT_STATUSES.length)]
     const city = CITIES[Math.floor(rand() * CITIES.length)]
-    const email = `${first.toLowerCase()}.${last.toLowerCase().replace(/[^a-z]/g, '')}@example.com`
+    const email = `${first.toLowerCase()}.${last.toLowerCase().replace(/[^a-z]/g, '')}@hutchinsons.co.uk`
     const empId = `${serviceId}-emp-${String(i + 1).padStart(4, '0')}`
     const managerId = i > 2 ? `${serviceId}-emp-${String(((i - 2) % count) + 1).padStart(4, '0')}` : null
     const annualSalary = 60000 + Math.floor(rand() * 90000)
@@ -164,6 +164,14 @@ export const buildMockEmployees = (
           postalCode: String(10000 + Math.floor(rand() * 89999))
         }
       ],
+      company: {
+        id: 'hutchinsons',
+        name: 'Hutchinsons',
+        domain: 'hutchinsons.co.uk',
+        url: 'https://hutchinsons.co.uk'
+      },
+      companyId: 'hutchinsons',
+      companyName: 'Hutchinsons',
       phoneNumbers: [
         {
           id: `${empId}-phone-1`,
@@ -249,6 +257,7 @@ function buildRawForService(
       department: e.dept,
       workEmail: e.email,
       hireDate: e.startDate,
+      companyName: 'Hutchinsons',
       employmentHistoryStatus: e.status === 'active' ? 'Active' : 'Inactive'
     }
   }

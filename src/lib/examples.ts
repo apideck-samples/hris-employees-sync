@@ -73,7 +73,7 @@ curl -X POST "https://unify.apideck.com/hris/employees" \\
   -d '{
     "first_name": "Maya",
     "last_name": "Chen",
-    "emails": [{ "email": "maya@example.com", "type": "work" }],
+    "emails": [{ "email": "maya@hutchinsons.co.uk", "type": "work" }],
     "title": "Software Engineer"
   }'`
     }
@@ -338,7 +338,7 @@ await apideck.hris.employees.create({
     title: 'Software Engineer',
     departmentName: 'Engineering',
     employmentStartDate: '2026-05-15',
-    emails: [{ email: 'maya@example.com', type: 'work' }]
+    emails: [{ email: 'maya@hutchinsons.co.uk', type: 'work' }]
   }
 })`
   },
@@ -357,7 +357,7 @@ await apideck.hris.employees.create({
     "title": "Software Engineer",
     "department_name": "Engineering",
     "employment_start_date": "2026-05-15",
-    "emails": [{ "email": "maya@example.com", "type": "work" }]
+    "emails": [{ "email": "maya@hutchinsons.co.uk", "type": "work" }]
   }'`
   },
   {

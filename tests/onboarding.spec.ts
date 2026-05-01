@@ -9,7 +9,7 @@ test.describe('onboarding page', () => {
 
     await page.getByLabel('First name').fill('Maya')
     await page.getByLabel('Last name').fill('Chen')
-    await page.getByLabel('Work email').fill('maya.chen@example.com')
+    await page.getByLabel('Work email').fill('maya.chen@hutchinsons.co.uk')
     await page.getByLabel('Job title').fill('Software Engineer')
 
     await page.getByRole('button', { name: /Onboard employee/i }).click()
