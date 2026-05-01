@@ -15,6 +15,7 @@ interface ContextProps {
   token: string | null
   isLoading: boolean
   createSession: (consumerId?: string) => Promise<void>
+  setToken: (token: string | null) => void
   clearSession: () => void
 }
 
@@ -76,7 +77,7 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <SessionContext.Provider
-      value={{ session, token, isLoading, createSession, clearSession }}
+      value={{ session, token, isLoading, createSession, setToken, clearSession }}
     >
       {children}
     </SessionContext.Provider>
