@@ -61,6 +61,7 @@ export default function HomePage() {
     if (!token) return
     ApideckVault.open({
       token,
+      unifiedApi: 'hris',
       onConnectionChange: () => refresh(),
       onClose: () => refresh()
     })

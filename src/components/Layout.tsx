@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         ? localStorage.getItem('apideck-hris-sample-token')
         : null) as string | null
     }
-    if (jwt) ApideckVault.open({ token: jwt })
+    if (jwt) ApideckVault.open({ token: jwt, unifiedApi: 'hris' })
   }
 
   return (
