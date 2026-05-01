@@ -1,0 +1,31 @@
+tests/onboarding.spec.ts
+  5afddd305a294a78 12
+src/lib/examples.ts
+  5afddd305a294a78 76,341,360
+src/pages/index.tsx
+  5afddd305a294a78 217,259
+src/pages/onboarding.tsx
+  5afddd305a294a78 178
+tests/api.spec.ts
+  5afddd305a294a78 108,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "172b0dc3e82c6ebb609c0ef6624108980d509d87",
+  "prompts": {
+    "5afddd305a294a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e789ba66-ef48-430c-bf40-c590477abf82",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "GJ",
+      "messages": [],
+      "total_additions": 502,
+      "total_deletions": 9,
+      "accepted_lines": 502,
+      "overriden_lines": 0
+    }
+  }
+}
