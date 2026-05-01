@@ -1,0 +1,129 @@
+src/lib/apideck.ts
+  5afddd305a294a78 1-26
+tsconfig.json
+  5afddd305a294a78 1-27
+next-env.d.ts
+  5afddd305a294a78 1-5
+src/pages/sync.tsx
+  5afddd305a294a78 1-499
+src/pages/webhooks.tsx
+  5afddd305a294a78 1-384
+src/components/GuideCallout.tsx
+  5afddd305a294a78 1-37
+README.md
+  5afddd305a294a78 1-141
+src/pages/api/vault/connections.ts
+  5afddd305a294a78 1-16
+postcss.config.js
+  5afddd305a294a78 1-6
+tests/employees.spec.ts
+  5afddd305a294a78 1-25
+src/components/Logo.tsx
+  5afddd305a294a78 1-23
+src/components/Avatar.tsx
+  5afddd305a294a78 1-56
+src/pages/api/hris/employees/sync.ts
+  5afddd305a294a78 1-171
+src/pages/api/webhooks/setup.ts
+  5afddd305a294a78 1-81
+src/pages/api/webhooks/events.ts
+  5afddd305a294a78 1-24
+src/pages/_app.tsx
+  5afddd305a294a78 1-14
+src/pages/api/hris/employees/all.ts
+  5afddd305a294a78 1-36
+src/lib/withProtection.ts
+  5afddd305a294a78 1-29
+src/pages/api/hris/employees/add.ts
+  5afddd305a294a78 1-31
+src/pages/api/webhooks/teardown.ts
+  5afddd305a294a78 1-30
+src/pages/employees.tsx
+  5afddd305a294a78 1-92
+src/components/CodeBlock.tsx
+  5afddd305a294a78 1-65
+src/pages/onboarding.tsx
+  5afddd305a294a78 1-339
+src/styles/globals.css
+  5afddd305a294a78 1-90
+src/types/session.ts
+  5afddd305a294a78 1-7
+tests/sync.spec.ts
+  5afddd305a294a78 1-89
+src/hooks/useSession.tsx
+  5afddd305a294a78 1-86
+src/components/WebhookEventCard.tsx
+  5afddd305a294a78 1-106
+src/components/EmployeesTable.tsx
+  5afddd305a294a78 1-127
+next.config.js
+  5afddd305a294a78 1-4
+src/pages/api/hris/employees/onboard.ts
+  5afddd305a294a78 1-65
+src/hooks/useWebhookEvents.tsx
+  5afddd305a294a78 1-45
+playwright.config.ts
+  5afddd305a294a78 1-27
+src/lib/fetcher.ts
+  5afddd305a294a78 1-11
+src/pages/index.tsx
+  5afddd305a294a78 1-311
+LICENSE
+  5afddd305a294a78 1-21
+src/hooks/useConnections.tsx
+  5afddd305a294a78 1-31
+src/types/camelcase-keys-deep.d.ts
+  5afddd305a294a78 1-4
+tailwind.config.js
+  5afddd305a294a78 1-76
+tests/api.spec.ts
+  5afddd305a294a78 1-120
+package.json
+  5afddd305a294a78 1-44
+.env.example
+  5afddd305a294a78 1-3
+src/lib/handleApiError.ts
+  5afddd305a294a78 1-29
+.gitignore
+  5afddd305a294a78 1-9
+src/lib/examples.ts
+  5afddd305a294a78 1-408
+src/components/Layout.tsx
+  5afddd305a294a78 1-127
+src/pages/api/vault/sessions.ts
+  5afddd305a294a78 1-40
+src/components/SyncFlowDiagram.tsx
+  5afddd305a294a78 1-109
+tests/home.spec.ts
+  5afddd305a294a78 1-39
+src/lib/mockData.ts
+  5afddd305a294a78 1-352
+tests/onboarding.spec.ts
+  5afddd305a294a78 1-23
+tests/webhooks.spec.ts
+  5afddd305a294a78 1-25
+src/components/ConnectionPicker.tsx
+  5afddd305a294a78 1-87
+src/hooks/useEmployees.tsx
+  5afddd305a294a78 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "59ce5129102b5cb21ed405b8cbb8674f85ffad4c",
+  "prompts": {
+    "5afddd305a294a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e789ba66-ef48-430c-bf40-c590477abf82",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "GJ",
+      "messages": [],
+      "total_additions": 4704,
+      "total_deletions": 0,
+      "accepted_lines": 4704,
+      "overriden_lines": 0
+    }
+  }
+}
