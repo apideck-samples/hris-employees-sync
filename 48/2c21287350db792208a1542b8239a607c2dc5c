@@ -1,0 +1,27 @@
+src/hooks/useSession.tsx
+  5afddd305a294a78 18,80
+src/pages/session/[jwt].tsx
+  5afddd305a294a78 1-48
+scripts/capture.mjs
+  5afddd305a294a78 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "482c21287350db792208a1542b8239a607c2dc5c",
+  "prompts": {
+    "5afddd305a294a78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e789ba66-ef48-430c-bf40-c590477abf82",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "GJ",
+      "messages": [],
+      "total_additions": 102,
+      "total_deletions": 1,
+      "accepted_lines": 595,
+      "overriden_lines": 0
+    }
+  }
+}
