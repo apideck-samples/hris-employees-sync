@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { ApideckVault } from '@apideck/vault-js'
 import Logo from 'components/Logo'
@@ -72,15 +72,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
           <div className="flex items-center gap-3">
             {session ? (
-              <>
-                <span className="hidden sm:inline-flex chip font-mono text-[10px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-slow" />
-                  {session.consumerId}
-                </span>
-                <button onClick={clearSession} className="btn-ghost py-1.5 px-3">
-                  End session
-                </button>
-              </>
+              <SessionMenu
+                consumerId={session.consumerId}
+                onEnd={() => clearSession()}
+                onOpenVault={launchVault}
+              />
             ) : (
               <button
                 onClick={launchVault}
@@ -123,5 +119,176 @@ export default function Layout({ children }: { children: ReactNode }) {
         <span>MIT</span>
       </footer>
     </div>
+  )
+}
+
+interface SessionMenuProps {
+  consumerId: string
+  onEnd: () => void
+  onOpenVault: () => void
+}
+
+function SessionMenu({ consumerId, onEnd, onOpenVault }: SessionMenuProps) {
+  const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const ref = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onClick)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(consumerId)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1200)
+    } catch {
+      /* ignore */
+    }
+  }
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white/80 backdrop-blur pl-2.5 pr-2 py-1 text-xs font-medium text-ink-700 hover:border-accent-indigo hover:bg-white transition shadow-soft"
+        title="Session menu"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-slow" />
+        <span className="hidden sm:inline font-mono text-[10px] max-w-[180px] truncate">
+          {consumerId}
+        </span>
+        <span className="sm:hidden">Session</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          className={clsx('text-ink-400 transition', open && 'rotate-180')}
+          aria-hidden
+        >
+          <path
+            d="m6 9 6 6 6-6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 mt-2 w-72 rounded-xl bg-white shadow-glow border border-ink-100 overflow-hidden z-40 animate-fade-up"
+        >
+          <div className="px-4 py-3 border-b border-ink-100 bg-ink-50/40">
+            <div className="label-eyebrow">Active session</div>
+            <div className="mt-1 flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-slow" />
+              <span className="font-mono text-[11px] text-ink-800 truncate">{consumerId}</span>
+            </div>
+          </div>
+          <ul className="py-1 text-sm">
+            <MenuItem
+              onClick={() => {
+                setOpen(false)
+                onOpenVault()
+              }}
+              icon={
+                <path
+                  d="M5 12h14m0 0-5-5m5 5-5 5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              }
+              label="Open Vault"
+            />
+            <MenuItem
+              onClick={copy}
+              icon={
+                <path
+                  d="M9 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4M5 9h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              }
+              label={copied ? '✓ Copied' : 'Copy consumer ID'}
+            />
+          </ul>
+          <div className="border-t border-ink-100 py-1">
+            <MenuItem
+              tone="danger"
+              onClick={() => {
+                setOpen(false)
+                onEnd()
+              }}
+              icon={
+                <path
+                  d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              }
+              label="End session"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function MenuItem({
+  onClick,
+  icon,
+  label,
+  tone = 'default'
+}: {
+  onClick: () => void
+  icon: ReactNode
+  label: string
+  tone?: 'default' | 'danger'
+}) {
+  return (
+    <li>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={onClick}
+        className={clsx(
+          'w-full flex items-center gap-2.5 px-4 py-2 text-left transition',
+          tone === 'danger'
+            ? 'text-rose-700 hover:bg-rose-50'
+            : 'text-ink-700 hover:bg-ink-50'
+        )}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+          {icon}
+        </svg>
+        <span>{label}</span>
+      </button>
+    </li>
   )
 }
