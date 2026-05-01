@@ -214,7 +214,7 @@ function HeroVisual({
           <FauxConnector
             name="BambooHR"
             color="from-emerald-400 to-teal-500"
-            badge="Source · Hutchinsons"
+            badge="Source"
             sample
           />
 
@@ -256,7 +256,7 @@ function HeroVisual({
           <FauxConnector
             name="Workday"
             color="from-indigo-400 to-violet-500"
-            badge="Target · Hutchinsons"
+            badge="Target"
           />
         </div>
       </div>

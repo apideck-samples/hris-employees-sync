@@ -105,7 +105,7 @@ test.describe('API routes (mock service IDs)', () => {
         serviceId: 'mock-bamboohr',
         firstName: 'Maya',
         lastName: 'Chen',
-        email: 'maya.chen@hutchinsons.co.uk',
+        email: 'maya.chen@example.com',
         title: 'Software Engineer',
         department: 'Engineering',
         startDate: '2026-05-15'
@@ -115,6 +115,6 @@ test.describe('API routes (mock service IDs)', () => {
     const body = await res.json()
     expect(body.mock).toBe(true)
     expect(body.employee.id).toContain('mock-bamboohr-onboard-')
-    expect(body.employee.emails[0].email).toBe('maya.chen@hutchinsons.co.uk')
+    expect(body.employee.emails[0].email).toBe('maya.chen@example.com')
   })
 })

@@ -175,7 +175,7 @@ export default function OnboardingPage() {
               label="Work email"
               value={email}
               onChange={setEmail}
-              placeholder="maya@hutchinsons.co.uk"
+              placeholder="maya@example.com"
               type="email"
             />
             <Field
