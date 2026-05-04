@@ -1,0 +1,50 @@
+src/pages/index.tsx
+  5e4803031db49520 51,88,115
+src/pages/api/vault/custom-mappings.ts
+  5e4803031db49520 1-26
+src/hooks/useCustomMappings.tsx
+  5e4803031db49520 1-27
+src/components/CustomMappingsPanel.tsx
+  5e4803031db49520 1-109
+src/pages/employees.tsx
+  5e4803031db49520 6,10,18-20,59-60,74-78
+src/components/EmployeesTable.tsx
+  5e4803031db49520 2,32-41,44-45,49,51,84-92,142-154
+src/hooks/useSession.tsx
+  5e4803031db49520 17,55-65
+src/pages/api/vault/sessions.ts
+  5e4803031db49520 3,10,19-21,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "25d0ffabfd807bc2bd0465d386f76930714081a6",
+  "prompts": {
+    "12313e4e1b0039e4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3eb42a48-4482-4394-896b-386bb0a69025",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "GJ",
+      "messages": [],
+      "total_additions": 1050,
+      "total_deletions": 9,
+      "accepted_lines": 1042,
+      "overriden_lines": 0
+    },
+    "5e4803031db49520": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6d31263b-ddde-4c72-946a-57b433d0c891",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "GJ",
+      "messages": [],
+      "total_additions": 361,
+      "total_deletions": 55,
+      "accepted_lines": 359,
+      "overriden_lines": 0
+    }
+  }
+}
