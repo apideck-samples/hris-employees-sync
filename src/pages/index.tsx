@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { ApideckVault } from '@apideck/vault-js'
 import Layout from 'components/Layout'
 import Avatar from 'components/Avatar'
@@ -49,13 +48,8 @@ const FEATURES = [
 ]
 
 export default function HomePage() {
-  const { session, token, isLoading, createSession } = useSession()
+  const { token, isLoading, createSession } = useSession()
   const { callableConnections, refresh } = useConnections()
-  const [consumerId, setConsumerId] = useState('')
-
-  useEffect(() => {
-    if (session?.consumerId && !consumerId) setConsumerId(session.consumerId)
-  }, [session, consumerId])
 
   const openVault = () => {
     if (!token) return
@@ -90,14 +84,8 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {!token ? (
               <>
-                <input
-                  value={consumerId}
-                  onChange={(e) => setConsumerId(e.target.value)}
-                  placeholder="consumer-id (optional)"
-                  className="input max-w-xs"
-                />
                 <button
-                  onClick={() => createSession(consumerId || undefined)}
+                  onClick={() => createSession()}
                   disabled={isLoading}
                   className="btn-gradient"
                 >
@@ -124,7 +112,7 @@ export default function HomePage() {
               </>
             )}
             <a
-              href="https://www.apideck.com/unified-apis/hris"
+              href="https://developers.apideck.com/apis/hris"
               target="_blank"
               rel="noreferrer"
               className="text-sm text-ink-600 hover:text-ink-900 underline decoration-dotted underline-offset-4 ml-1"

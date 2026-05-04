@@ -3,9 +3,11 @@ import Layout from 'components/Layout'
 import ConnectionPicker from 'components/ConnectionPicker'
 import EmployeesTable from 'components/EmployeesTable'
 import CodeBlock from 'components/CodeBlock'
+import CustomMappingsPanel from 'components/CustomMappingsPanel'
 import { EMPLOYEES_LIST_EXAMPLE } from 'lib/examples'
 import { useConnections } from 'hooks/useConnections'
 import { useEmployees } from 'hooks/useEmployees'
+import { useCustomMappings } from 'hooks/useCustomMappings'
 import { useSession } from 'hooks/useSession'
 
 export default function EmployeesPage() {
@@ -13,7 +15,9 @@ export default function EmployeesPage() {
   const { callableConnections } = useConnections()
   const [serviceId, setServiceId] = useState<string | undefined>()
 
-  const { employees, isLoading, nextCursor, prevCursor, setCursor } = useEmployees(serviceId)
+  const { employees, isLoading, nextCursor, prevCursor, setCursor, refresh } =
+    useEmployees(serviceId)
+  const { mappings } = useCustomMappings(serviceId)
   const active = callableConnections.find((c) => c.serviceId === serviceId)
 
   // No session? Allow mock connectors only.
@@ -52,6 +56,8 @@ export default function EmployeesPage() {
 
         <CodeBlock title="Example" snippets={EMPLOYEES_LIST_EXAMPLE} />
 
+        <CustomMappingsPanel serviceId={serviceId} onChange={refresh} />
+
         {serviceId && (
           <div className="space-y-4 animate-fade-up">
             <div className="flex items-center justify-between">
@@ -65,7 +71,11 @@ export default function EmployeesPage() {
               <div className="text-xs text-ink-500 font-mono">{employees.length} on page</div>
             </div>
 
-            <EmployeesTable employees={employees} isLoading={isLoading} />
+            <EmployeesTable
+              employees={employees}
+              isLoading={isLoading}
+              customMappings={mappings}
+            />
 
             <div className="flex items-center justify-between">
               <button
