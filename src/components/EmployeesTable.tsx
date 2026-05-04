@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import type { Employee } from '@apideck/unify/models/components'
+import type { CustomMapping, Employee } from '@apideck/unify/models/components'
 import Avatar from 'components/Avatar'
 
 const getEmail = (e: Employee) =>
@@ -29,13 +29,26 @@ const StatusChip = ({ status }: { status?: string | null }) => {
   )
 }
 
+const formatMappingValue = (v: unknown): string => {
+  if (v == null) return '—'
+  if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return String(v)
+  try {
+    return JSON.stringify(v)
+  } catch {
+    return '—'
+  }
+}
+
 export default function EmployeesTable({
   employees,
-  isLoading
+  isLoading,
+  customMappings = []
 }: {
   employees: Employee[]
   isLoading?: boolean
+  customMappings?: CustomMapping[]
 }) {
+  const mappedColumns = customMappings.filter((m) => !!m.value && !!m.key)
   if (isLoading) {
     return (
       <div className="card overflow-hidden">
@@ -68,6 +81,15 @@ export default function EmployeesTable({
             <th className="label-eyebrow px-5 py-3 font-semibold hidden md:table-cell">Started</th>
             <th className="label-eyebrow px-5 py-3 font-semibold hidden lg:table-cell">Ended</th>
             <th className="label-eyebrow px-5 py-3 font-semibold">Status</th>
+            {mappedColumns.map((m) => (
+              <th
+                key={m.id ?? m.key}
+                className="label-eyebrow px-5 py-3 font-semibold hidden xl:table-cell"
+                title={`Custom mapping → ${m.value}`}
+              >
+                {m.label || m.key}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-ink-100">
@@ -117,6 +139,19 @@ export default function EmployeesTable({
                 <td className="px-5 py-3.5">
                   <StatusChip status={e.employmentStatus as string | null | undefined} />
                 </td>
+                {mappedColumns.map((m) => {
+                  const raw = (e.customMappings as Record<string, unknown> | null | undefined)?.[
+                    m.key as string
+                  ]
+                  return (
+                    <td
+                      key={m.id ?? m.key}
+                      className="px-5 py-3.5 text-ink-600 hidden xl:table-cell font-mono text-xs"
+                    >
+                      {formatMappingValue(raw)}
+                    </td>
+                  )
+                })}
               </tr>
             )
           })}

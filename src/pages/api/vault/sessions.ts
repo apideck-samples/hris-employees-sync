@@ -1,22 +1,13 @@
 import { Apideck } from '@apideck/unify'
-import type { Session } from '@apideck/unify/models/components'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { randomUUID } from 'crypto'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).end()
   if (!process.env.API_KEY) return res.status(500).json({ message: 'API_KEY not set' })
   if (!process.env.APP_ID) return res.status(500).json({ message: 'APP_ID not set' })
 
-  const consumerId =
-    (req.query.consumerId as string | undefined) ||
-    `demo-hris-${Math.random().toString(36).slice(2, 10)}-${Date.now()}`
-
-  let sessionData: Session
-  try {
-    sessionData = !req.body ? {} : typeof req.body === 'string' ? JSON.parse(req.body) : req.body
-  } catch (e) {
-    return res.status(400).json({ message: 'Invalid JSON body' })
-  }
+  const consumerId = `demo-hris-${randomUUID()}`
 
   try {
     const apideck = new Apideck({
@@ -25,7 +16,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       consumerId
     })
 
-    const result = await apideck.vault.sessions.create({ session: sessionData })
+    const result = await apideck.vault.sessions.create({
+      session: { settings: { sandboxMode: true } }
+    })
 
     if (result.createSessionResponse?.data) {
       return res.json({ ...result.createSessionResponse.data, consumerId })
@@ -35,6 +28,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     console.error('[vault/sessions]', error)
     return res
       .status(error?.statusCode || 500)
-      .json({ message: error?.message || 'Session creation failed', detail: error })
+      .json({ message: error?.message || 'Session creation failed' })
   }
 }

@@ -14,7 +14,7 @@ interface ContextProps {
   session: Session | null
   token: string | null
   isLoading: boolean
-  createSession: (consumerId?: string) => Promise<void>
+  createSession: () => Promise<void>
   setToken: (token: string | null) => void
   clearSession: () => void
 }
@@ -52,26 +52,17 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
     setTokenState(value)
   }, [])
 
-  const createSession = useCallback(
-    async (consumerId?: string) => {
-      setIsLoading(true)
-      try {
-        const url = consumerId
-          ? `/api/vault/sessions?consumerId=${encodeURIComponent(consumerId)}`
-          : '/api/vault/sessions'
-        const res = await fetch(url, {
-          method: 'POST',
-          body: JSON.stringify({ settings: { sandbox_mode: true } })
-        })
-        const data = await res.json()
-        if (!res.ok) throw new Error(data?.message || 'Could not create session')
-        if (data.sessionToken) setToken(data.sessionToken)
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [setToken]
-  )
+  const createSession = useCallback(async () => {
+    setIsLoading(true)
+    try {
+      const res = await fetch('/api/vault/sessions', { method: 'POST' })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data?.message || 'Could not create session')
+      if (data.sessionToken) setToken(data.sessionToken)
+    } finally {
+      setIsLoading(false)
+    }
+  }, [setToken])
 
   const clearSession = useCallback(() => setToken(null), [setToken])
 
