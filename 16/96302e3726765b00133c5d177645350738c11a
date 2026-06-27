@@ -1,0 +1,21 @@
+tests/session.spec.ts
+  s_cc7205c49b444e::t_26549b465e54bc 1-40
+src/hooks/useSession.tsx
+  s_cc7205c49b444e::t_eaddba57b6509e 23-24,27-44,50-57,59-67,75-79,85-91,93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "1696302e3726765b00133c5d177645350738c11a",
+  "prompts": {},
+  "sessions": {
+    "s_cc7205c49b444e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fdd301f1-a852-4e4a-9612-d2cefa5f78b4",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "GJ <info@gertjandewilde.com>"
+    }
+  }
+}
