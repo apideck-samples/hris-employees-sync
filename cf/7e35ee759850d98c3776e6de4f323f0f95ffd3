@@ -1,0 +1,33 @@
+src/pages/_app.tsx
+  s_b71957410a19fc::t_1d7c7c009ff04a 5
+  s_b71957410a19fc::t_4b1e276100cbe4 10
+  s_b71957410a19fc::t_a1ecd5744e0957 34
+.env.example
+  s_b71957410a19fc::t_85730dab1eaf6c 4-11
+package-lock.json
+  s_b71957410a19fc::t_532c65c8fd970d 19,724-736,921-926,2345-2354,2563-2570,3699-3703,6057-6071,6078-6086,6131-6135,7551-7555
+package.json
+  s_b71957410a19fc::t_4862af98a2419a 23,30
+src/components/analytics/Analytics.tsx
+  s_b71957410a19fc::t_8fe02194f0648b 1-28
+src/components/analytics/HubspotTracking.tsx
+  s_b71957410a19fc::t_3cb573803b2dda 1-64
+src/components/analytics/PostHogTracking.tsx
+  s_b71957410a19fc::t_acdea3f68bf094 1-457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.8",
+  "base_commit_sha": "cf7e35ee759850d98c3776e6de4f323f0f95ffd3",
+  "prompts": {},
+  "sessions": {
+    "s_b71957410a19fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "501cc66c-24be-4ee8-9fe2-8222cb4b8c4f",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Gertjan de Wilde <gertjan@apideck.com>"
+    }
+  }
+}
