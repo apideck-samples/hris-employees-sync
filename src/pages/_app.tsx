@@ -2,11 +2,12 @@ import type { AppProps } from 'next/app'
 import Head from 'next/head'
 import { ToastProvider } from '@apideck/components'
 import { SessionProvider } from 'hooks/useSession'
+import Analytics from 'components/analytics/Analytics'
 import 'styles/globals.css'
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <>
+    <Analytics source="sample:hris-employees-sync">
       <Head>
         <title>HRIS Employees Sync · Apideck Sample</title>
         <meta
@@ -30,6 +31,6 @@ export default function App({ Component, pageProps }: AppProps) {
           <Component {...pageProps} />
         </SessionProvider>
       </ToastProvider>
-    </>
+    </Analytics>
   )
 }
