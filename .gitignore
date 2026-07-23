@@ -8,3 +8,7 @@ playwright-report
 test-results
 .playwright
 .vercel
+
+# Internal-only docs (never published)
+*.internal.md
+/internal/
