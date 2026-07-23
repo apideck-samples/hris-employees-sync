@@ -1,0 +1,25 @@
+.github/workflows/ci.yml
+  s_772269fa4421c9::t_7b31acbc4929b1 1-19
+package.json
+  s_772269fa4421c9::t_7b31acbc4929b1 5-27,45,62-63,67
+CONTRIBUTING.md
+  s_772269fa4421c9::t_7b31acbc4929b1 1-31
+.gitignore
+  s_772269fa4421c9::t_7b31acbc4929b1 11-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "3cadc24a45e4d4eb022e0b61272cd4fb2b38eb04",
+  "prompts": {},
+  "sessions": {
+    "s_772269fa4421c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bce5251b-1fce-4b01-b271-cd0bcf446c22",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": null
+    }
+  }
+}
