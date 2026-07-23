@@ -1,0 +1,27 @@
+.github/workflows/ci.yml
+  s_772269fa4421c9::t_5488fb0efadd21 1-19
+.gitignore
+  s_772269fa4421c9::t_96e8a1f74f59e5 11-14
+package.json
+  s_772269fa4421c9::t_6bb030e453aa56 5-27
+  s_772269fa4421c9::t_96e8a1f74f59e5 45,61
+  s_772269fa4421c9::t_e727097ea31c27 65
+CONTRIBUTING.md
+  s_772269fa4421c9::t_047302ebf00f0e 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "ba4429528ee18a1b012ee740348f507cbe402628",
+  "prompts": {},
+  "sessions": {
+    "s_772269fa4421c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bce5251b-1fce-4b01-b271-cd0bcf446c22",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "GJ <info@gertjandewilde.com>"
+    }
+  }
+}
