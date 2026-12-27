@@ -1,11 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { initApideck } from 'lib/apideck'
+import { initApideckAdmin, isWebhookSetupEnabled } from 'lib/apideck'
 import { handleApiError } from 'lib/handleApiError'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).end()
-  const { jwt } = req.query
-  if (!jwt) return res.status(400).json({ message: 'JWT is required' })
+  if (!isWebhookSetupEnabled()) {
+    return res.status(403).json({
+      message:
+        'Webhook setup is disabled. Set ENABLE_WEBHOOK_SETUP=true on a local copy with your own Apideck app.'
+    })
+  }
 
   let body: { subscriptionId?: string } = {}
   try {
@@ -21,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ message: 'subscriptionId required' })
 
   try {
-    const apideck = initApideck(jwt as string)
+    const apideck = initApideckAdmin()
     await apideck.webhook.webhooks.delete({ id: body.subscriptionId })
     res.json({ ok: true })
   } catch (error) {

@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { initApideck } from 'lib/apideck'
+import { initApideckAdmin, isWebhookSetupEnabled } from 'lib/apideck'
 import { handleApiError } from 'lib/handleApiError'
 
 const HRIS_EVENTS = [
@@ -14,8 +14,12 @@ const HRIS_EVENTS = [
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).end()
-  const { jwt } = req.query
-  if (!jwt) return res.status(400).json({ message: 'JWT is required' })
+  if (!isWebhookSetupEnabled()) {
+    return res.status(403).json({
+      message:
+        'Webhook setup is disabled. Set ENABLE_WEBHOOK_SETUP=true on a local copy with your own Apideck app.'
+    })
+  }
 
   let body: { events?: string[]; alias?: string } = {}
   try {
@@ -49,7 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const tokenData = (await tokenRes.json()) as { uuid: string }
     const deliveryUrl = `https://webhook.site/${tokenData.uuid}`
 
-    const apideck = initApideck(jwt as string)
+    const apideck = initApideckAdmin()
     const eventsToSubscribe = (body.events?.length ? body.events : HRIS_EVENTS) as any[]
 
     const subscription = await apideck.webhook.webhooks.create({
