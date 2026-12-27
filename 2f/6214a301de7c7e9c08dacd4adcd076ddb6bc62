@@ -1,0 +1,35 @@
+.env.example
+  s_44a5818ee2aa4c::t_9b3eb035a9bbc3 5-8
+README.md
+  s_f2ad8582abd2a2::t_7d6508c9d769a6 87-88
+src/lib/apideck.ts
+  s_44a5818ee2aa4c::t_5d2471cf6d44f4 2,5-12,14-18,21-23,25-33,36-39,42-56
+src/pages/api/webhooks/setup.ts
+  s_44a5818ee2aa4c::t_c1ee82f66cf1c0 2,17-22,56
+src/pages/api/webhooks/teardown.ts
+  s_44a5818ee2aa4c::t_22c3e48a24b809 2,7-12,28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f6214a301de7c7e9c08dacd4adcd076ddb6bc62",
+  "prompts": {},
+  "sessions": {
+    "s_44a5818ee2aa4c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c3e663a-3b7b-4d6f-9a2d-fef60d997b96",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "GJ <info@gertjandewilde.com>"
+    },
+    "s_f2ad8582abd2a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5a259b7e-31ce-4eaf-8c85-519c199b3db8",
+        "model": "unknown"
+      },
+      "human_author": "GJ <info@gertjandewilde.com>"
+    }
+  }
+}
