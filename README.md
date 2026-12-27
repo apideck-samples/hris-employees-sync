@@ -84,6 +84,8 @@ await apideck.webhook.webhooks.create({
 })
 ```
 
+Webhook subscriptions belong to the app, so they receive the events of all its consumers. The setup is off by default. Set `ENABLE_WEBHOOK_SETUP=true` only on a local copy with your own Apideck app, never on a public deployment.
+
 The sample creates a fresh `webhook.site` URL for you, registers the subscription, and live-tails received events with colored status pills per event type.
 
 ## MCP — let an AI agent run onboarding
